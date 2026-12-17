@@ -1,0 +1,129 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ボラボラシステムver.1｜2027年春BTS公演抽選プランナー</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap"><style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;color:#30243e;background:#faf8fc;max-width:650px;margin:auto;padding:16px}h1{font:700 clamp(18px,5.7vw,29px) Yomogi,system-ui,sans-serif}h2{font-size:19px;margin:0 0 12px}section{border:1px solid #e5ddec;border-radius:16px;padding:15px;margin:14px 0} .cream{background:#fff4df}.blue{background:#edf4f9}.green{background:#eaf4ed}.pink{background:#faedf4}.purple{background:#f0e9fa}label{display:block;margin:9px 0}input,select,button{font:inherit;color:inherit;border:1px solid #c9bdd6;border-radius:9px;padding:9px;background:white;max-width:100%}input[type=number],button,select.full{width:100%}input[type=checkbox]{accent-color:#8065a6;width:19px;height:19px;vertical-align:middle}button{background:#704ba1;color:white;border:0;margin:6px 0}button.secondary{background:#e7dcef;color:#493365}small,footer{font-size:12px;color:#655b70;line-height:1.6}small{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.row label{margin:0}.entry{background:white;border-radius:12px;padding:12px;margin:10px 0}.money{font-size:28px;font-weight:700}.warn{color:#a32c24}.good{color:#28754d}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.6}summary{cursor:pointer;font-weight:600}.vip,.general{padding:8px;border-radius:8px;margin:8px 0}.vip{background:#f1eafa}.general{background:#eaf3f5}a{color:#704ba1}hr{border:0;border-top:1px solid #ded3e4}#saved{min-height:18px}
+button:disabled{opacity:.45}#memo:empty{display:none}#clock{text-align:center;color:#553378;background:#f2eafa}#clock article+article{border-top:1px solid #dac9ea;margin-top:12px;padding-top:12px}#clock b{display:block;font-size:clamp(19px,6vw,26px);font-variant-numeric:tabular-nums;margin:4px 0}#clock .urgent{color:#b32037}h1{text-align:center;font-size:clamp(15px,5.35vw,31px);line-height:1.45;margin:6px 0 18px}h1 span{display:block;color:#76529c;font-size:.82em;letter-spacing:.04em;margin-bottom:4px}#storageNotice{display:block;margin-top:5px}#storageNotice.warn{position:sticky;top:0;background:#fff1dc;padding:10px;z-index:5}.guide{background:white;text-align:center;font-size:15px;line-height:1.55}.guide h2{font-size:17px;color:#65418a;margin-bottom:8px}.guide ol{list-style:none;padding:0;margin:0}.guide li{text-wrap:balance}.guide li+li:before{content:"↓";display:block;color:#79569a;font-weight:bold}.guide p{border-top:1px solid #e5ddec;margin:10px 0 0;padding-top:9px;font-size:14px;text-wrap:balance}</style></head><body><h1><span>ボラボラシステムver.1</span>2027年春BTS公演抽選プランナー</h1><section id="clock" class="purple" aria-label="先行受付までの時間"></section>
+<section class="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">【使い方】</h2>
+<ol>
+<li>抽選前に申し込み計画を立てる</li>
+<li>当落発表後、当選した公演を登録</li>
+<li>残りの予算と日程で<wbr>次の申し込み計画を立てる</li>
+</ol>
+<p>この繰り返しで、重複応募や予算オーバーを防ぎましょう。</p>
+</section>
+<small>チケット予算・参加可能日・確保済み公演だけをこのブラウザに自動保存します。申し込み計画・優先度・旅費は保存されません。再読み込みの前にメモをコピーしてね。</small><small id="storageNotice" role="status"></small>
+<section class="cream"><h2>① 予算を決める</h2><label>チケット予算<input id="budget" type="number" autocomplete="off" min="0" inputmode="numeric" placeholder="150000"></label></section>
+<section class="blue"><h2>② 行ける日を選ぶ</h2><div id="days"></div></section>
+<section class="green"><h2>③ 確保済みの公演</h2><small>当選した公演だけ登録。落選履歴は不要。</small><details id="wonDetails"><summary>当選公演を追加・変更</summary><div id="won"></div></details><div id="confirmed"></div></section>
+<section class="pink"><h2>④ 今回の申し込み計画</h2><select class="full" id="round"></select><p id="schedule"></p><p>席種を選んだら、公演ごとに「OK」を押してね。予算とメモには確定した内容だけが反映されます。</p><div id="plans"></div><button class="secondary" id="clearPlan">今回の計画だけクリア</button></section>
+<section class="blue"><h2>旅費・宿泊費（任意）</h2><label>札幌分（合計）<input id="travel" type="number" autocomplete="off" min="0" inputmode="numeric" placeholder="0"></label><label>東京分（合計）<input id="local" type="number" autocomplete="off" min="0" inputmode="numeric" placeholder="0"></label><small>確保済みと今回の予定を含めた旅費の総額を入力。旅費はチケット予算に含めず、参考の総支出額にのみ加算します。</small></section><section class="cream"><h2>⑤ 予算チェック</h2><div id="total" aria-live="polite"></div></section>
+<section class="purple"><h2>⑥ 申し込みメモ</h2><pre id="memo"></pre><button id="copyPlan">申し込みメモをコピー</button><small>実際の申し込み内容は確認メールでチェックしてね。</small></section>
+<section><details><summary>先行スケジュール・注意事項</summary><div id="allSchedules"></div><p>同一公演の重複申込、代表者・同行者の入れ替え、本人確認、譲渡・転売、キャンセル・席種変更については公式の条件を確認してください。</p><a href="https://www.hybejapan-concert.com/statics/bts_arirang_in_japan">公式公演案内</a> ／ <a href="https://weverse.io/bts/notice/41770?hl=ja">Weverse案内</a></details><button class="secondary" id="reset">すべての入力をリセット</button></section><footer>非公式 ver.1｜抽選・予約は行いません。1人1枚、手数料別。日程・料金・条件は公式情報をご確認ください。</footer>
+<script>
+const days=['3/27 札幌','3/28 札幌','4/8 東京','4/10 東京','4/11 東京','4/24 東京','4/25 東京','4/27 東京','4/28 東京'], prices={VVIP:65000,VIP:45000,SS:35000,S:25000,A:20000}, rounds=['CD購入者','日本FC','MOBILE','GLOBAL・US'], schedules=[['1/7〜1/14','1/29 18:00','2/1 23:00'],['1/27〜2/1','2/12 18:00','2/15 23:00'],['2/10〜2/15','2/26 18:00','2/28 23:00'],['2/25 13:00〜2/28 23:59','3/4 18:00','未発表（2026/12/17時点）']], $=id=>document.getElementById(id), yen=n=>n.toLocaleString('ja-JP')+'円', num=v=>Math.max(0,Number(v)||0), blank=()=>({v:['',''],g:['','','']}), fresh=()=>({budget:'',travel:'',local:'',round:0,available:days.map(()=>false),priority:days.map(()=> '候補'),won:days.map(()=>null),plans:days.map(blank)});let state=fresh();
+const opt=(value,label,sel)=>`<option value="${value}" ${value===sel?'selected':''}>${label}</option>`, seatOpts=(arr,sel,empty='申し込まない')=>opt('',empty,sel)+arr.map(s=>opt(s,s+' '+yen(prices[s]),sel)).join(''), roundOpts=r=>rounds.map((s,i)=>opt(String(i),s,String(r))).join(''), allowed=i=>Object.keys(prices).filter(s=>i>=2||s!=='A'), active=i=>state.available[i]&&!state.won[i], chosen=p=>[...p.v,...p.g].filter(Boolean), fare=()=>num(state.travel)+num(state.local), schedule=r=>`受付：${schedules[r][0]}｜当落：${schedules[r][1]}｜入金：${schedules[r][2]}${r===3?'｜事前参加：2/15 13:00〜2/18 23:59':''}`;
+const storageKey='bora-bts-2027-v1';
+let previous=null, blocked=false;
+function stopSaving(message){
+ blocked=true;
+ $('storageNotice').textContent=message;
+ $('storageNotice').className='warn';
+}
+function stale(){
+ stopSaving('別のタブで保存内容が変わったため、この画面の自動保存を停止しました。必要なメモをコピーしてから再読み込みしてください。');
+}
+function unavailable(){
+ stopSaving('このブラウザでは自動保存できません。必要な内容を控えてください。');
+}
+try{
+ previous=localStorage.getItem(storageKey);
+ if(previous!==null){
+  const {budget,available,won}=JSON.parse(previous);
+  if(typeof budget!=='string'||!Array.isArray(available)||!Array.isArray(won)||
+     available.length!==days.length||won.length!==days.length||
+     !available.every(v=>typeof v==='boolean')||
+     !won.every((v,i)=>v===null||allowed(i).includes(v.seat)))throw Error();
+  state.budget=budget;
+  state.available=available;
+  state.won=won.map(v=>v?{seat:v.seat}:null);
+ }
+}catch{unavailable()}
+function checkStorage(){
+ if(blocked)return;
+ try{if(localStorage.getItem(storageKey)!==previous)stale()}catch{unavailable()}
+}
+window.addEventListener('storage',e=>{if(e.key===storageKey||e.key===null)checkStorage()});
+window.addEventListener('pageshow',checkStorage);
+function saveBasics(reset=false){
+ if(blocked)return;
+ const {budget,available,won}=state;
+ const snapshot=JSON.stringify({budget,available,won,revision:Date.now()+'-'+Math.random()});
+ function write(){
+  checkStorage();
+  if(blocked)return;
+  try{
+   localStorage.setItem(storageKey,snapshot);
+   previous=snapshot;
+   $('storageNotice').textContent=reset?'保存した入力内容を消去しました。':'予算・参加可能日・確保済み公演を保存しました。';
+  }catch{unavailable()}
+ }
+ if(navigator.locks?.request)navigator.locks.request(storageKey,write).catch(unavailable);
+ else write();
+}
+const drafts = {};
+function renderPlans(){
+$('plans').innerHTML=days.map((d,i)=>{if(!active(i))return '';const saved=state.plans[i],p=drafts[i]||saved,has=chosen(saved).length>0,dirty=!!drafts[i];return `<div class="entry"><strong>${d}</strong> <small>${state.priority[i]}</small>${['v','g'].map(f=>{const a=f==='v'?['VVIP','VIP']:allowed(i).filter(s=>!['VVIP','VIP'].includes(s));return `<div class="${f==='v'?'vip':'general'}"><strong>${f==='v'?'VIP枠':'一般枠'}</strong>${p[f].slice(0,a.length).map((s,j)=>j>0&&!p[f][j-1]?'':`<div class="row"><label>第${j+1}希望</label><select aria-label="${d} ${f==='v'?'VIP':'一般'} 第${j+1}希望" data-seat="${i},${f},${j}">${seatOpts(a.filter(x=>!p[f].slice(0,j).includes(x)),s,j?'希望なし':'申し込まない')}</select></div>`).join('')}</div>`}).join('')}<small>確定内容：${has?[saved.v,saved.g].map(a=>a.filter(Boolean).join(' → ')).filter(Boolean).join(' ／ '):'なし'}</small>
+${dirty?'<p class="warn">未確定・'+(chosen(p).length?'まだ予算とメモに反映されていません':'確定するとこの公演を計画から外します')+'</p>':''}
+<button type="button" data-commit="${i}" ${dirty?'':'disabled'}>${has?(dirty?'変更を確定':'確定済み'):'OK'}</button>
+${dirty?'<button type="button" class="secondary" data-undo="'+i+'">変更を取り消す</button>':''}</div>`}).join('')||'<small>参加可能日を選んでね。</small>';
+}
+$('plans').addEventListener('click',e=>{
+ const {commit,undo}=e.target.dataset;
+ const i=Number(commit??undo);
+ if(!drafts[i]||!active(i))return;
+ if(commit!==undefined)state.plans[i]=drafts[i];
+ delete drafts[i];
+ renderPlans();
+ if(commit!==undefined)calc();
+});
+function render(){for(const k of ['budget','travel','local'])$(k).value=state[k];$('round').innerHTML=roundOpts(state.round);$('schedule').textContent=schedule(state.round);$('days').innerHTML=days.map((d,i)=>`<div class="row"><label><input type="checkbox" data-day="${i}" ${state.available[i]?'checked':''} ${state.won[i]?'disabled':''}> ${d}</label>${state.won[i]?'<span class="good">確保済み</span>':state.available[i]?`<select aria-label="${d} 優先度" data-priority="${i}">${['本命','候補','余裕があれば'].map(s=>opt(s,s,state.priority[i])).join('')}</select>`:''}</div>`).join('');$('won').innerHTML=days.map((d,i)=>`<div class="row"><span>${d}</span><select aria-label="${d} 当選席種" data-win="${i}">${seatOpts(allowed(i),state.won[i]?.seat||'','なし')}</select></div>`).join('');renderPlans();if(state.round===3)$('schedule').textContent+='（VIP枠・一般枠のどちらか一方）';calc();}
+function calc(){const w=days.map((_,i)=>i).filter(i=>state.won[i]), p=days.map((_,i)=>i).filter(i=>active(i)&&chosen(state.plans[i]).length), wt=w.reduce((s,i)=>s+prices[state.won[i].seat],0), pt=p.reduce((s,i)=>s+Math.max(...chosen(state.plans[i]).map(s=>prices[s])),0), committed=wt, extra=fare(), max=pt, remain=num(state.budget)-committed, after=remain-max;const row=(a,b)=>`<div class="row"><span>${a}</span><strong>${b}</strong></div>`;$('confirmed').innerHTML=w.map(i=>row(days[i]+' '+state.won[i].seat,yen(prices[state.won[i].seat]))).join('')+row('確保済みチケット代',yen(committed))+`<hr><small>次の申し込みに使えるチケット予算</small><div class="money ${remain<0?'warn':'good'}">${state.budget===''?'未設定':yen(remain)}</div>`;$('total').innerHTML=row('残りチケット予算',state.budget===''?'未設定':yen(remain))+row('今回の申し込み',p.length+'公演')+`<hr><small>予算➖MAX当選した合計</small><div class="money ${after<0?'warn':'good'}">${state.budget===''?'未設定':yen(after)}</div><p class="${after<0?'warn':'good'}">${state.budget===''?'チケット予算を入力してね。':after<0?'予算を'+yen(-after)+'超過しています。':'予算内です。'}</p><small>同一公演の希望席種は最高額のみ計上。旅費はチケット予算の判定に含めません。</small><hr><small>参考：旅費・宿泊費込み</small>`+row('旅費・宿泊費（全体）',yen(extra))+row('全体の最大支出額',yen(committed+extra+max));$('copyPlan').disabled=!p.length;const amount=n=>state.budget===''?'未設定':yen(n);
+$('memo').textContent=p.length?[
+ '【チケット予算】'+amount(num(state.budget)),
+ '【確保済み公演】\n'+(w.map(i=>days[i]+' '+state.won[i].seat+' '+yen(prices[state.won[i].seat])).join('\n')||'なし'),
+ '【残り予算】'+amount(remain),
+ '【今回の申し込み】'+rounds[state.round]+'\n'+p.map(i=>days[i]+' '+['v','g'].map(f=>state.plans[i][f].filter(Boolean).join(' → ')).filter(Boolean).join(' ／ ')).join('\n'),
+ '【MAX当選後の残り予算】'+amount(after),
+ '【旅費】\n札幌 '+yen(num(state.travel))+'\n東京 '+yen(num(state.local))
+].join('\n\n'):'';}
+for(const k of ['budget','travel','local'])$(k).addEventListener('input',e=>{state[k]=e.target.value;if(k==='budget')saveBasics();calc()});$('round').onchange=e=>{const r=Number(e.target.value);if((Object.keys(drafts).length||state.plans.some(p=>chosen(p).length))&&!confirm('今回の計画をクリアして先行を変更しますか？')){e.target.value=state.round;return}const forward=r>state.round;state.round=r;state.plans=days.map(blank);for(const i in drafts)delete drafts[i];render();if(forward){alert('重複チェックをする場合は「③ 確保済みの公演」に当選したチケットを入力してください。\n未入力の公演はチェックしません。');$('wonDetails').open=true;$('wonDetails').scrollIntoView({block:'center',behavior:'smooth'});}};document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.day!==undefined){state.available[+d.day]=t.checked;if(!t.checked){state.plans[+d.day]=blank();delete drafts[d.day]}}else if(d.priority!==undefined)state.priority[+d.priority]=t.value;else if(d.win!==undefined){const i=+d.win;state.won[i]=t.value?{seat:t.value}:null;if(t.value){state.available[i]=true;state.plans[i]=blank();delete drafts[i]}}else if(d.seat!==undefined){const [idx,f,jj]=d.seat.split(','),i=+idx,j=+jj,p=drafts[i]||JSON.parse(JSON.stringify(state.plans[i]));p[f][j]=t.value;for(let k=j+1;k<p[f].length;k++)p[f][k]='';if(state.round===3&&t.value)p[f==='v'?'g':'v']=f==='v'?['','','']:['','']
+if(JSON.stringify(p)===JSON.stringify(state.plans[i]))delete drafts[i];
+else drafts[i]=p;
+renderPlans();return;
+ }else return;if(d.day!==undefined||d.win!==undefined)saveBasics();render()});$('clearPlan').onclick=()=>{if(confirm('今回の計画だけクリアしますか？')){state.plans=days.map(blank);for(const i in drafts)delete drafts[i];render()}};$('reset').onclick=()=>{if(confirm('予算・参加日・当選公演を含む全入力を消しますか？')){state=fresh();saveBasics(true);for(const i in drafts)delete drafts[i];render()}};async function copy(s){try{await navigator.clipboard.writeText(s);alert('コピーしました')}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();try{if(!document.execCommand('copy'))throw Error();alert('コピーしました')}catch{alert('コピーできませんでした。メモを長押ししてコピーしてください。')}a.remove()}}$('copyPlan').onclick=()=>copy($('memo').textContent);$('allSchedules').innerHTML=rounds.map((r,i)=>`<p><strong>${r}</strong><br>${schedule(i)}</p>`).join('');render();
+const windowsJST=[
+ ['CD購入者先行','01-07','01-14'],
+ ['日本FC先行','01-27','02-01'],
+ ['MOBILE先行','02-10','02-15'],
+ ['GLOBAL・US｜Weverse事前参加','02-15','02-18'],
+ ['GLOBAL・US先行','02-25','02-28']
+].map(([name,a,b])=>({name,start:Date.parse('2027-'+a+'T13:00:00+09:00'),end:Date.parse('2027-'+b+'T23:59:00+09:00')}));
+function countdown(now){
+ const open=windowsJST.filter(w=>w.start<=now&&now<w.end);
+ const visible=open.length?open:windowsJST.filter(w=>w.start>now).slice(0,1);
+ return visible.map(w=>{
+  const live=now>=w.start,target=live?w.end:w.start,delta=target-now;
+  const m=Math.ceil(delta/60000),date=new Date(target+32400000);
+  const stamp=(date.getUTCMonth()+1)+'/'+date.getUTCDate()+' '+(live?'23:59':'13:00');
+  return `<article class="${live&&delta<=86400000?'urgent':''}"><strong>${w.name}</strong><br>申し込み${live?'終了':'開始'}まで<b>あと ${Math.floor(m/1440)}日 ${Math.floor(m/60)%24}時間 ${m%60}分</b><small>${stamp}（日本時間）</small></article>`;
+ }).join('')||'掲載中の先行受付はすべて終了しました';
+}
+let clockTimer;
+function refreshClock(){
+ clearTimeout(clockTimer);
+ $('clock').innerHTML=countdown(Date.now());
+ clockTimer=setTimeout(refreshClock,60000-Date.now()%60000);
+}
+window.addEventListener('pageshow',refreshClock);
+document.addEventListener('visibilitychange',refreshClock);
+refreshClock();
+</script></body></html>
